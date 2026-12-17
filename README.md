@@ -137,6 +137,33 @@ pip install -r requirements.txt
 
 <div dir="rtl">
 
+### 🪟 على Windows
+
+الكود نفسه بيشتغل على Windows بدون أي تعديل، بس أوامر التيرمينال بتختلف شوي.
+افتح **PowerShell** أو **cmd** واكتب:
+
+</div>
+
+```powershell
+git clone https://github.com/SaadHASSON1/turkish-speech-to-text.git
+cd turkish-speech-to-text
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python kod\08_tani.py my_audio.wav
+```
+
+<div dir="rtl">
+
+ملاحظات للويندوز:
+- استعمل `python` بدل `python3`، وإذا ما اشتغل جرّب `py`.
+- إذا PowerShell رفض أمر `activate` وطلع خطأ عن *execution policy*، نفّذ هالأمر مرة وحدة وبعدين جرّب من جديد:
+  `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+- إذا مسار الملف فيه فراغات، حطّه بين علامتي تنصيص: `python kod\08_tani.py "C:\Users\Ali\My Audio\test.wav"`
+- لو بدك تسجّل بـ `01_kayit.py`، تأكد إنو Windows سامح للتطبيقات تستعمل الميكروفون
+  (Settings ← Privacy & security ← Microphone).
+- كل الأوامر الباقية بهالشرح بتنكتب نفسها، بس بتقدر تستعمل `\` بدل `/` بالمسارات.
+
 **2. حوّل أي ملف صوت إلى نص** (wav أو flac أو mp3، وبأي sample rate، البرنامج
 يحوّله لـ 16 kHz mono لحاله):
 
