@@ -1,0 +1,10 @@
+mediaspeech_test          WER % 78.9   CER % 23.8
+mediaspeech_test_snr20    WER % 92.1   CER % 34.2
+mediaspeech_test_snr10    WER %105.9   CER % 49.6
+mediaspeech_test_snr0     WER %128.0   CER % 70.0
+kendi_sessiz              WER %100.0   CER % 32.3
+kendi_sessiz_snr20        WER %111.0   CER % 43.3
+kendi_sessiz_snr10        WER %131.6   CER % 55.6
+kendi_sessiz_snr0         WER %183.8   CER % 89.5
+kendi_hafif_gurultu       WER % 95.6   CER % 30.5
+kendi_gurultulu           WER % 89.7   CER % 32.7

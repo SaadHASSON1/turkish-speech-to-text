@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset & extracted features (too large, download separately)
+veri/TR/
+veri/TR.tgz
+veri/ozellikler/
+
+# Extra checkpoints (only en_iyi.weights.h5 is published)
+modeller/son.weights.h5
+modeller/epoch40_yedek.weights.h5
+
+# Course material (not mine to publish)
+Proje dosyaları/
+
+# OS / Office temp files
+.DS_Store
+~$*
+
+# My own voice recordings (private)
+kayitlar/

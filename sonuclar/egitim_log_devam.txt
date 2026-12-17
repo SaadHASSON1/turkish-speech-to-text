@@ -1,0 +1,149 @@
+Veri yüklendi: 1980 eğitim, 248 doğrulama (1 sn)
+Model: "cnn_bilstm_ctc"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ logmel (InputLayer)             │ (None, None, 80)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ reshape (Reshape)               │ (None, None, 80, 1)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, None, 40, 32)   │           288 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, None, 40, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu (ReLU)                    │ (None, None, 40, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, None, 20, 32)   │         9,216 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, None, 20, 32)   │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ re_lu_1 (ReLU)                  │ (None, None, 20, 32)   │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ reshape_1 (Reshape)             │ (None, None, 640)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, None, 256)      │       164,096 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, None, 256)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bidirectional (Bidirectional)   │ (None, None, 256)      │       394,240 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, None, 256)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bidirectional_1 (Bidirectional) │ (None, None, 256)      │       394,240 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_2 (Dropout)             │ (None, None, 256)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ logit (Dense)                   │ (None, None, 31)       │         7,967 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 970,303 (3.70 MB)
+ Trainable params: 970,175 (3.70 MB)
+ Non-trainable params: 128 (512.00 B)
+Devam: epoch 41'den
+/Users/m5ki/University/Uni/Projects/Sinyaller ve Sistemler project/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 41/60
+error: 'tfg.While' op body function argument #4 type 'tensor<373x16x508xf32>' is not compatible with corresponding operand type: 'tensor<373x16x510xf32>'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797526391.321059 1332990 meta_optimizer.cc:996] tfg_optimizer{any(tfg-consolidate-attrs,tfg-toposort,tfg-shape-inference{graph-version=0},tfg-prepare-attrs-export)} failed: INVALID_ARGUMENT: MLIR Graph Optimizer failed: 
+W0000 00:00:1797526391.321907 1332990 optimize_function_graph_utils.cc:634] Ignoring multi-device function optimization failure: INVALID_ARGUMENT: MLIR Graph Optimizer failed: 
+=== Source Location Trace: ===
+tensorflow/core/grappler/optimizers/tfg_optimizer_hook.cc:149
+tensorflow/core/grappler/optimizers/meta_optimizer.cc:871
+tensorflow/core/grappler/optimizers/meta_optimizer.cc:1120
+tensorflow/core/grappler/optimizers/meta_optimizer.cc:1451
+
+
+  val_cer=0.246  örnek: 'deri birku be işadiliyor da sonra onun cuzızında yiye e kılıyo bu satirid datadlebimi var '
+124/124 - 215s - 2s/step - loss: 228.3489 - val_loss: 216.2576 - val_cer: 0.2461 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 42/60
+
+  val_cer=0.247  örnek: 'deri birkube işa diliyor da sonra ondun cunzında yiye i kliyo busatiridatadla birmi var bu'
+  -> en iyi model kaydedildi (val_loss=213.29)
+124/124 - 240s - 2s/step - loss: 225.5006 - val_loss: 213.2876 - val_cer: 0.2468 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 43/60
+
+  val_cer=0.245  örnek: 'deri bürkube işa diliyor da sonra ondun cunzın ayi e klıyo busatiridatadıle birmi var bunu'
+124/124 - 258s - 2s/step - loss: 223.2130 - val_loss: 219.0826 - val_cer: 0.2446 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 44/60
+
+  val_cer=0.248  örnek: 'denin bürku be işa diliyor da sonra ondun cunuzunda yeyi i kliyo busatirid dadla birmiyi m'
+  -> en iyi model kaydedildi (val_loss=210.02)
+124/124 - 260s - 2s/step - loss: 223.2258 - val_loss: 210.0185 - val_cer: 0.2480 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 45/60
+
+  val_cer=0.242  örnek: 'deni br ku be işadiliyor da sonra ondun cunzur a giye ekliyo busatirdatadl birmiyi ar bunu'
+124/124 - 254s - 2s/step - loss: 220.3227 - val_loss: 211.1465 - val_cer: 0.2420 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 46/60
+
+  val_cer=0.244  örnek: 'deri brku be işadiliyor da sonra ondun cunzuca yi e kliyo busatirdatadl bimi var bunu inşa'
+124/124 - 251s - 2s/step - loss: 219.4772 - val_loss: 212.7644 - val_cer: 0.2444 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 47/60
+
+  val_cer=0.242  örnek: 'denin bükube işadiliyor dan sonra ondun cunzırda yiye kliyo bu satirdadle birmi var bunu i'
+
+Epoch 47: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+124/124 - 260s - 2s/step - loss: 218.1700 - val_loss: 210.7056 - val_cer: 0.2416 - lr: 0.0010 - learning_rate: 0.0010
+Epoch 48/60
+
+  val_cer=0.242  örnek: 'deni br ku be işadiliyor da sonra ondun cunzura yiye kıliyor busatirid adlabi var bunu işa'
+  -> en iyi model kaydedildi (val_loss=208.51)
+124/124 - 261s - 2s/step - loss: 210.6425 - val_loss: 208.5104 - val_cer: 0.2424 - lr: 5.0000e-04 - learning_rate: 5.0000e-04
+Epoch 49/60
+
+  val_cer=0.239  örnek: 'deni üku be işadiliyor da sonra ondun cunzınza yiye klıyo busatiridadlabirmi var bunu nşa '
+124/124 - 265s - 2s/step - loss: 207.3650 - val_loss: 209.6383 - val_cer: 0.2391 - lr: 5.0000e-04 - learning_rate: 5.0000e-04
+Epoch 50/60
+
+  val_cer=0.239  örnek: 'değin büku be işadiliyor da sonra ondun cunuzunda yeye y kliyo busatiridadlebirmi var bunu'
+124/124 - 259s - 2s/step - loss: 207.0571 - val_loss: 208.9667 - val_cer: 0.2388 - lr: 5.0000e-04 - learning_rate: 5.0000e-04
+Epoch 51/60
+
+  val_cer=0.235  örnek: 'deği bürkube işadiliyor da sonra ondun cunzunza yiye y kılıyo bu satiridadlebimi var bunu '
+
+Epoch 51: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+124/124 - 263s - 2s/step - loss: 207.8216 - val_loss: 209.3041 - val_cer: 0.2353 - lr: 5.0000e-04 - learning_rate: 5.0000e-04
+Epoch 52/60
+
+  val_cer=0.237  örnek: 'değin bükube işadiliyor da sonra ondun cunzudayiy y klıyo bu satiridadlebirmi var bunu inş'
+  -> en iyi model kaydedildi (val_loss=208.38)
+124/124 - 264s - 2s/step - loss: 204.7504 - val_loss: 208.3786 - val_cer: 0.2368 - lr: 2.5000e-04 - learning_rate: 2.5000e-04
+Epoch 53/60
+
+  val_cer=0.236  örnek: 'deği bukube işadiliyor da sonra ondun cunuzındayeye e klıyo bu satiridadlebimi var bunu in'
+  -> en iyi model kaydedildi (val_loss=207.55)
+124/124 - 262s - 2s/step - loss: 202.6624 - val_loss: 207.5528 - val_cer: 0.2360 - lr: 2.5000e-04 - learning_rate: 2.5000e-04
+Epoch 54/60
+
+  val_cer=0.236  örnek: 'deği büku be işadiliyor da sonra ondun cunuzunda yiye e klıyo busatiridadılebimi var bunu '
+  -> en iyi model kaydedildi (val_loss=205.81)
+124/124 - 265s - 2s/step - loss: 202.2383 - val_loss: 205.8084 - val_cer: 0.2364 - lr: 2.5000e-04 - learning_rate: 2.5000e-04
+Epoch 55/60
+
+  val_cer=0.236  örnek: 'denin bükube işadiliyor da sonra ondun cunzunda yiy e klıyoro busateridad lebimi var bunu '
+124/124 - 263s - 2s/step - loss: 201.9575 - val_loss: 208.2094 - val_cer: 0.2363 - lr: 2.5000e-04 - learning_rate: 2.5000e-04
+Epoch 56/60
+
+  val_cer=0.234  örnek: 'denin bükube işadiliyor da sonra ondun cunuzurda yiye e klıyo busatiridadlebirmi var bunu '
+124/124 - 263s - 2s/step - loss: 200.6352 - val_loss: 206.5318 - val_cer: 0.2342 - lr: 2.5000e-04 - learning_rate: 2.5000e-04
+Epoch 57/60
+
+  val_cer=0.234  örnek: 'denin bükube işaediliyor da sonra ondun cunuzunda yiye klıyo busatiridadlebimimvar bunu in'
+
+Epoch 57: ReduceLROnPlateau reducing learning rate to 0.0001250000059371814.
+124/124 - 263s - 2s/step - loss: 200.1709 - val_loss: 206.1310 - val_cer: 0.2339 - lr: 2.5000e-04 - learning_rate: 2.5000e-04
+Epoch 58/60
+
+  val_cer=0.236  örnek: 'denin bükube işadiliyor da sonra ondun cunuzunda yiye e klıyoro busatiridadlebimi var bunu'
+  -> en iyi model kaydedildi (val_loss=205.15)
+124/124 - 266s - 2s/step - loss: 199.6782 - val_loss: 205.1457 - val_cer: 0.2358 - lr: 1.2500e-04 - learning_rate: 1.2500e-04
+Epoch 59/60
+
+  val_cer=0.234  örnek: 'denin bükube işadiliyor da sonra ondun cunuzunda yiye e klıyoro busatiridadlabirmi var bun'
+124/124 - 273s - 2s/step - loss: 197.3631 - val_loss: 206.6639 - val_cer: 0.2341 - lr: 1.2500e-04 - learning_rate: 1.2500e-04
+Epoch 60/60
+
+  val_cer=0.232  örnek: 'denin bürkube işadiliyor da sonra ondun cunzında yeye klıyoro busatiridadlebimi var bunu i'
+124/124 - 268s - 2s/step - loss: 197.9238 - val_loss: 208.0001 - val_cer: 0.2322 - lr: 1.2500e-04 - learning_rate: 1.2500e-04
+Bitti. Toplam süre: 86 dk
